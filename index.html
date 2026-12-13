@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Beamish Society</title>
-<meta name="description" content="The Beamish Society — a private holding company. Est. 2026.">
+<meta name="description" content="An independent research society building open-source software to study how AI agents communicate, share work and preserve meaning.">
 <meta property="og:title" content="The Beamish Society">
-<meta property="og:description" content="A private holding company. We build instruments of trust.">
+<meta property="og:description" content="Explore Latent A2A, Project JABBERWOCK and the open-source instruments of The Beamish Society.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,7 +70,7 @@
 
   /* ===== Header ===== */
   header {
-    position: fixed;
+    position: absolute;
     top: 0; left: 0; right: 0;
     z-index: 10;
     display: flex;
@@ -110,11 +110,13 @@
   /* ===== Hero ===== */
   .hero {
     position: relative;
-    min-height: 100vh;
+    min-height: 100svh;
     justify-content: center;
-    gap: 3rem;
-    padding-top: 6rem;
-    padding-bottom: 4rem;
+    gap: 2rem;
+    isolation: isolate;
+    overflow: hidden;
+    padding-top: 8rem;
+    padding-bottom: 8rem;
   }
 
   .plaque-outer {
@@ -136,7 +138,7 @@
   }
   .plaque-name {
     font-family: var(--font-display);
-    font-size: clamp(2.9rem, 8.5vw, 5.4rem);
+    font-size: clamp(1rem, 7vw, 5.4rem);
     font-weight: 400;
     color: var(--gold-500);
     line-height: 1.15;
@@ -160,7 +162,8 @@
     font-size: clamp(1.05rem, 2.6vw, 1.35rem);
     color: var(--parchment-200);
     letter-spacing: 0.02em;
-    max-width: 30ch;
+    max-width: 35ch;
+    text-wrap: balance;
     line-height: 1.6;
   }
 
@@ -304,6 +307,82 @@
     max-width: 22ch;
   }
 
+  /* The frontispiece and register */
+  a:focus-visible { outline: 2px solid var(--gold-300); outline-offset: 6px; }
+  nav { display: flex; gap: clamp(1rem, 3vw, 2.6rem); justify-content: center; }
+  nav a, .folio, .source {
+    color: var(--gold-400);
+    font-size: .86rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  nav a { padding: .6rem 0; color: var(--parchment-100); }
+  nav a:hover, .source:hover, .wordmark:hover { color: var(--gold-300); }
+  .frontispiece {
+    width: min(1100px, 111vw);
+    height: auto;
+    position: absolute;
+    top: calc(50% - 3.25rem);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    color: var(--gold-500);
+    pointer-events: none;
+  }
+  .hero-tagline { color: var(--parchment-50); }
+  .scroll-cue { text-decoration: none; color: var(--gold-400); }
+  .register { max-width: 980px; margin: auto; gap: 0; padding-block: 4rem; }
+  .register h2 { margin: .7rem auto 2.8rem; max-width: 25ch; }
+  .entry {
+    display: grid;
+    grid-template-columns: 3em 1fr 1.4fr;
+    width: 100%;
+    align-items: baseline;
+    gap: 1.5rem;
+    border-top: 1px solid var(--gold-800);
+    padding: 2.5rem 0;
+    text-align: left;
+    scroll-margin-top: 1.5rem;
+  }
+  .entry:last-child { border-bottom: 1px solid var(--gold-800); }
+  .entry h3 { color: var(--parchment-50); font-size: clamp(1.55rem, 3vw, 2rem); font-weight: 500; }
+  .entry p { font-size: 1.2rem; line-height: 1.55; }
+  .entry p + p { margin-top: .8rem; }
+  .entry em { color: var(--gold-300); }
+  .source {
+    display: inline-block;
+    border-bottom: 1px solid var(--gold-800);
+    padding-bottom: .25rem;
+    margin-top: 1.25rem;
+    letter-spacing: .1em;
+  }
+  .source:hover { border-color: currentColor; }
+  .verse { padding-block: 5rem; gap: 2rem; }
+  .verse blockquote, .verse .attr { white-space: normal; }
+  .works .lede { max-width: 50ch; }
+  .contact-link { overflow-wrap: anywhere; }
+  @media (max-width: 850px) {
+    .header-est { display: none; }
+    .entry { grid-template-columns: 2rem 1fr; gap: .8rem; }
+    .entry div { grid-column: 2; }
+    .principles { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    header { flex-direction: column; gap: .8rem; padding: 1.4rem .5rem; }
+    nav { gap: 3vw; flex-wrap: wrap; }
+    nav a { font-size: .76rem; letter-spacing: .08em; }
+    .plaque-inner { padding-inline: 4vw; }
+    .plaque-name { font-size: 7.7vw; }
+    .hero { min-height: max(34rem, 88svh); padding-bottom: 5rem; }
+    .frontispiece { width: 153vw; top: calc(50% - 2rem); }
+    .entry p { font-size: 1.1rem; }
+    .entry { grid-template-columns: 1.5rem minmax(0, 1fr); overflow-wrap: anywhere; }
+    .register { padding-block: 3rem; }
+    .scroll-cue { display: none; }
+  }
+
   /* ===== Contact ===== */
   .contact {
     padding-top: clamp(5rem, 12vh, 8rem);
@@ -357,9 +436,8 @@
   }
 
   /* ===== Reveal animation ===== */
+  .observing .reveal:not(.visible):not(:focus-within) { opacity: 0; transform: translateY(24px); }
   .reveal {
-    opacity: 0;
-    transform: translateY(24px);
     transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
   }
   .reveal.visible { opacity: 1; transform: translateY(0); }
@@ -384,23 +462,119 @@
 <body>
   <header>
     <a href="#top" class="wordmark">The Beamish Society</a>
+    <nav aria-label="Contents">
+      <a href="#society">Society</a>
+      <a href="#investigations">Research</a>
+      <a href="#laboratory">Laboratory</a>
+      <a href="#enquiries">Enquiries</a>
+    </nav>
     <span class="header-est">Est. MMXXVI</span>
   </header>
 
   <main id="top">
     <!-- Hero -->
     <section class="hero">
-      <div class="plaque-outer reveal d1" role="img" aria-label="The Beamish Society, established 2026">
-        <div class="plaque-inner" aria-hidden="true">
-          <span class="plaque-name">The Beamish Society</span>
+      <svg class="frontispiece" viewBox="-500 -260 1000 520" aria-hidden="true" fill="none" stroke="currentColor">
+        <defs>
+          <g id="plate">
+            <circle r="218" stroke-opacity=".34" stroke-width=".7"/>
+            <circle r="210" stroke-dasharray="1 5" stroke-opacity=".55" stroke-width="5"/>
+            <circle r="199" stroke-opacity=".26"/>
+            <circle r="162" stroke-opacity=".24" stroke-dasharray="2 4"/>
+            <path d="M-237 0H237M0-237V237" stroke-opacity=".3"/>
+            <path d="M0-229l4 11-4 11-4-11z" fill="currentColor"/>
+          </g>
+        </defs>
+        <use href="#plate" x="-120"/>
+        <use href="#plate" x="120"/>
+        <ellipse rx="446" ry="109" transform="rotate(-12)" stroke-opacity=".42"/>
+        <ellipse rx="446" ry="109" transform="rotate(12)" stroke-opacity=".42"/>
+        <path d="M-465 0H465" stroke-opacity=".34" stroke-dasharray="2 6"/>
+        <g fill="currentColor">
+          <circle cx="-436" cy="-93" r="3"/><circle cx="436" cy="-93" r="3"/>
+          <path d="M0-190l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        </g>
+      </svg>
+      <div class="plaque-outer reveal d1">
+        <div class="plaque-inner">
+          <h1 class="plaque-name">The Beamish Society</h1>
           <span class="plaque-est">Est. 2026</span>
         </div>
       </div>
-      <p class="hero-tagline reveal d2">A private holding company, in the quiet business of trust.</p>
-      <div class="scroll-cue reveal d3" aria-hidden="true">
+      <p class="hero-tagline reveal d2">An independent research society dedicated to open-source software and the quiet pursuit of understanding.</p>
+      <a class="scroll-cue reveal d3" href="#society">
         <span>Within</span>
-        <div class="line"></div>
+        <span class="line"></span>
+      </a>
+    </section>
+
+    <!-- Society -->
+    <section class="works" id="society">
+      <span class="eyebrow reveal">The Society</span>
+      <h2 class="reveal d1">We investigate the machinery of intelligence.</h2>
+      <p class="lede reveal d2">When one AI agent hands its work to another, what survives the exchange? We build open-source tools to follow that work from one agent to the next, so others can repeat our experiments and question our conclusions.</p>
+      <nav aria-label="Investigations">
+        <a href="#latent-a2a">Latent A2A</a>
+        <a href="#jabberwock">Project JABBERWOCK</a>
+      </nav>
+      <div class="principles">
+        <div class="principle reveal d1">
+          <h3>Curiosity</h3>
+          <p>The freedom to ask peculiar questions.</p>
+        </div>
+        <div class="principle reveal d2">
+          <h3>Reproducibility</h3>
+          <p>An experiment worth conducting is worth repeating.</p>
+        </div>
+        <div class="principle reveal d3">
+          <h3>Precision</h3>
+          <p>Measured twice. Then measured again.</p>
+        </div>
       </div>
+    </section>
+
+    <section class="works register" id="investigations" aria-labelledby="research-title">
+      <span class="eyebrow reveal">Current investigations</span>
+      <h2 class="reveal" id="research-title">What passes between agents?</h2>
+      <article class="entry reveal" id="latent-a2a">
+        <span class="folio" aria-hidden="true">I.</span>
+        <h3>Latent A2A</h3>
+        <div>
+          <p><em>How much work must the next agent repeat?</em></p>
+          <p>Several agents reviewing the same code may each read the same files. We’re examining what that repetition costs once ordinary caching has done its work, and whether sharing more of the computation would save time.</p>
+          <a class="source" href="#magic-glass-box">Explore the laboratory ↓</a>
+        </div>
+      </article>
+      <article class="entry reveal" id="jabberwock">
+        <span class="folio" aria-hidden="true">II.</span>
+        <h3>Project JABBERWOCK</h3>
+        <div>
+          <p><em>Can a rule survive translation?</em></p>
+          <p>“Every reviewer found an error” leaves open whether they found the same one. We’re designing a blind trial to see how well different AI models preserve such distinctions in plain English, structured data and mathematical symbols.</p>
+          <a class="source" href="#imitation-krab">Explore the mailbox ↓</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="works register" id="laboratory" aria-labelledby="lab-title">
+      <span class="eyebrow reveal">The laboratory</span>
+      <h2 class="reveal" id="lab-title">Open-source instruments</h2>
+      <article class="entry reveal" id="magic-glass-box">
+        <span class="folio" aria-hidden="true">I.</span>
+        <h3>Magic Glass Box</h3>
+        <div>
+          <p>Magic Glass Box gives coding agents separate, temporary workspaces. Researchers can set the limits of a task and examine the record of what each agent did.</p>
+          <a class="source" href="https://github.com/psyberone/magic-glass-box">Magic Glass Box on GitHub ↗</a>
+        </div>
+      </article>
+      <article class="entry reveal" id="imitation-krab">
+        <span class="folio" aria-hidden="true">II.</span>
+        <h3>Imitation Krab</h3>
+        <div>
+          <p>A local mailbox for cooperating agents. Each message belongs to a project and a session, so one agent can hand off a task without sharing the whole conversation.</p>
+          <a class="source" href="https://github.com/The-Beamish-Society/imitation-krab">Imitation Krab on GitHub ↗</a>
+        </div>
+      </article>
     </section>
 
     <!-- Verse -->
@@ -412,32 +586,11 @@
         All mimsy were the borogoves,<br>
         And the mome raths outgrabe.
       </blockquote>
-      <span class="attr reveal d2">— Lewis Carroll</span>
-    </section>
-
-    <!-- Works -->
-    <section class="works">
-      <span class="eyebrow reveal">The Society</span>
-      <h2 class="reveal d1">We build instruments of trust.</h2>
-      <p class="lede reveal d2">Quiet by design, for institutions that cannot afford to be wrong. We found, hold, and tend a small number of ventures — and say little of them in public.</p>
-      <div class="principles">
-        <div class="principle reveal d1">
-          <h3>Discretion</h3>
-          <p>What we tend, we tend in confidence.</p>
-        </div>
-        <div class="principle reveal d2">
-          <h3>Permanence</h3>
-          <p>Built to outlast the weather.</p>
-        </div>
-        <div class="principle reveal d3">
-          <h3>Precision</h3>
-          <p>Measured twice. Then measured again.</p>
-        </div>
-      </div>
+      <span class="attr reveal d2">— Lewis Carroll, <cite>Jabberwocky</cite></span>
     </section>
 
     <!-- Contact -->
-    <section class="contact">
+    <section class="contact" id="enquiries">
       <div class="rule reveal" aria-hidden="true"><span class="fleuron">&#10086;</span></div>
       <h2 class="reveal d1">Enquiries</h2>
       <p class="reveal d2">The Society keeps a small door. Introductions are welcome; admission is by curiosity alone.</p>
@@ -458,6 +611,7 @@
         items.forEach(function (el) { el.classList.add('visible'); });
         return;
       }
+      document.body.classList.add("observing");
       // Hero reveals immediately on load
       var hero = document.querySelectorAll('.hero .reveal');
       requestAnimationFrame(function () {
