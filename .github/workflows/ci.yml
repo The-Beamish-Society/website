@@ -1,0 +1,16 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: The-Beamish-Society/.github/.github/workflows/check.yml@5de12d1402fff50cb84402b90b12717981f283dd  # v1.1.0
+    with:
+      checks: '["lint", "test"]'
+      python: '["3.15"]'
