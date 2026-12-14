@@ -1,0 +1,6 @@
+# Repository tooling: checked in, never served.
+.github
+AGENTS.md
+Makefile
+tools
+tests
