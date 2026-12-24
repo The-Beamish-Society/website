@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Beamish Society</title>
-<meta name="description" content="An independent research society building open-source software to study how AI agents communicate, share work and preserve meaning.">
+<meta name="description" content="An independent lab for agentic security and trust. The Beamish Society builds open-source tools to test what AI agents may do and whether their work counts.">
 <meta property="og:title" content="The Beamish Society">
-<meta property="og:description" content="Explore Latent A2A, Project JABBERWOCK and the open-source instruments of The Beamish Society.">
+<meta property="og:description" content="An independent lab for agentic security and trust. The Beamish Society builds open-source tools to test what AI agents may do and whether their work counts.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -160,7 +160,7 @@
     font-style: italic;
     font-weight: 300;
     font-size: clamp(1.05rem, 2.6vw, 1.35rem);
-    color: var(--parchment-200);
+    color: var(--parchment-50);
     letter-spacing: 0.02em;
     max-width: 35ch;
     text-wrap: balance;
@@ -170,8 +170,9 @@
   .scroll-cue {
     position: absolute;
     bottom: 2.2rem;
-    left: 50%;
-    transform: translateX(-50%);
+    inset-inline: 0;
+    width: fit-content;
+    margin-inline: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -179,6 +180,7 @@
     color: var(--parchment-400);
   }
   .scroll-cue span {
+    padding-left: 0.28em;
     font-family: var(--font-serif);
     font-size: 0.68rem;
     letter-spacing: 0.28em;
@@ -293,7 +295,8 @@
     font-family: var(--font-serif);
     font-weight: 500;
     font-size: 0.82rem;
-    letter-spacing: 0.26em;
+    letter-spacing: 0.12em;
+    text-wrap: balance;
     text-transform: uppercase;
     color: var(--gold-500);
   }
@@ -331,7 +334,21 @@
     color: var(--gold-500);
     pointer-events: none;
   }
-  .hero-tagline { color: var(--parchment-50); }
+  .hero-tagline {
+    position: relative;
+    isolation: isolate;
+  }
+  /* Fade the dial behind the lettering without adding a visible panel. */
+  .hero-tagline::before {
+    content: "";
+    position: absolute;
+    inset: -.8em -2em;
+    z-index: -1;
+    background: var(--ink-850);
+    mask-image: linear-gradient(to right, transparent, black 12% 88%, transparent),
+                linear-gradient(transparent, black 24% 76%, transparent);
+    mask-composite: intersect;
+  }
   .scroll-cue { text-decoration: none; color: var(--gold-400); }
   .register { max-width: 980px; margin: auto; gap: 0; padding-block: 4rem; }
   .register h2 { margin: .7rem auto 2.8rem; max-width: 25ch; }
@@ -361,17 +378,37 @@
   .source:hover { border-color: currentColor; }
   .verse { padding-block: 5rem; gap: 2rem; }
   .verse blockquote, .verse .attr { white-space: normal; }
-  .works .lede { max-width: 50ch; }
+  #society h2 { max-width: 26ch; }
+  .works .lede { max-width: 50ch; margin-bottom: 0; text-wrap: balance; }
+  .founder {
+    max-width: 52ch;
+    font-size: 1.1rem;
+    color: var(--parchment-200);
+    font-style: italic;
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+  .status {
+    display: block;
+    margin-top: .5rem;
+    font-size: .92rem;
+    font-weight: 500;
+    letter-spacing: .05em;
+    color: var(--gold-400);
+  }
   .contact-link { overflow-wrap: anywhere; }
-  @media (max-width: 850px) {
+  @media (max-width: 1080px) {
+    header { flex-direction: column; gap: .8rem; }
     .header-est { display: none; }
+  }
+  @media (max-width: 900px) {
     .entry { grid-template-columns: 2rem 1fr; gap: .8rem; }
-    .entry div { grid-column: 2; }
+    .entry > div { grid-column: 2; }
     .principles { grid-template-columns: 1fr; }
   }
   @media (max-width: 680px) {
-    header { flex-direction: column; gap: .8rem; padding: 1.4rem .5rem; }
-    nav { gap: 3vw; flex-wrap: wrap; }
+    header { padding: 1.4rem .5rem; }
+    nav { gap: 0 4vw; flex-wrap: wrap; max-width: 19rem; }
     nav a { font-size: .76rem; letter-spacing: .08em; }
     .plaque-inner { padding-inline: 4vw; }
     .plaque-name { font-size: 7.7vw; }
@@ -464,8 +501,9 @@
     <a href="#top" class="wordmark">The Beamish Society</a>
     <nav aria-label="Contents">
       <a href="#society">Society</a>
-      <a href="#investigations">Research</a>
       <a href="#laboratory">Laboratory</a>
+      <a href="#investigations">Investigations</a>
+      <a href="#verse">Verse</a>
       <a href="#enquiries">Enquiries</a>
     </nav>
     <span class="header-est">Est. MMXXVI</span>
@@ -501,7 +539,7 @@
           <span class="plaque-est">Est. 2026</span>
         </div>
       </div>
-      <p class="hero-tagline reveal d2">An independent research society dedicated to open-source software and the quiet pursuit of understanding.</p>
+      <p class="hero-tagline reveal d2">An independent lab for agentic security and trust.</p>
       <a class="scroll-cue reveal d3" href="#society">
         <span>Within</span>
         <span class="line"></span>
@@ -511,49 +549,23 @@
     <!-- Society -->
     <section class="works" id="society">
       <span class="eyebrow reveal">The Society</span>
-      <h2 class="reveal d1">We investigate the machinery of intelligence.</h2>
-      <p class="lede reveal d2">When one AI agent hands its work to another, what survives the exchange? We build open-source tools to follow that work from one agent to the next, so others can repeat our experiments and question our conclusions.</p>
-      <nav aria-label="Investigations">
-        <a href="#latent-a2a">Latent A2A</a>
-        <a href="#jabberwock">Project JABBERWOCK</a>
-      </nav>
+      <h2 class="reveal d1">When AI agents do the work, what decides whether it’s right?</h2>
+      <p class="lede reveal d2">When several agents share a job, something has to decide what each one may touch and whether its work counts. The Society’s view is that ordinary code should decide, under rules a person sets. It builds open-source tools to test that idea.</p>
+      <p class="founder reveal d3">Founded and directed by Michael Sylvester. AI agents from three vendors occupy the research seats and independently check one another’s work.</p>
       <div class="principles">
         <div class="principle reveal d1">
-          <h3>Curiosity</h3>
-          <p>The freedom to ask peculiar questions.</p>
+          <h3>Separate the duties.</h3>
+          <p>The agent that builds it doesn’t approve it.</p>
         </div>
         <div class="principle reveal d2">
-          <h3>Reproducibility</h3>
-          <p>An experiment worth conducting is worth repeating.</p>
+          <h3>Expect the lock to be picked.</h3>
+          <p>Layer the controls, and say what’s still open.</p>
         </div>
         <div class="principle reveal d3">
-          <h3>Precision</h3>
-          <p>Measured twice. Then measured again.</p>
+          <h3>Keep the misses.</h3>
+          <p>Failed and inconclusive results stay in the record.</p>
         </div>
       </div>
-    </section>
-
-    <section class="works register" id="investigations" aria-labelledby="research-title">
-      <span class="eyebrow reveal">Current investigations</span>
-      <h2 class="reveal" id="research-title">What passes between agents?</h2>
-      <article class="entry reveal" id="latent-a2a">
-        <span class="folio" aria-hidden="true">I.</span>
-        <h3>Latent A2A</h3>
-        <div>
-          <p><em>How much work must the next agent repeat?</em></p>
-          <p>Several agents reviewing the same code may each read the same files. We’re examining what that repetition costs once ordinary caching has done its work, and whether sharing more of the computation would save time.</p>
-          <a class="source" href="#magic-glass-box">Explore the laboratory ↓</a>
-        </div>
-      </article>
-      <article class="entry reveal" id="jabberwock">
-        <span class="folio" aria-hidden="true">II.</span>
-        <h3>Project JABBERWOCK</h3>
-        <div>
-          <p><em>Can a rule survive translation?</em></p>
-          <p>“Every reviewer found an error” leaves open whether they found the same one. We’re designing a blind trial to see how well different AI models preserve such distinctions in plain English, structured data and mathematical symbols.</p>
-          <a class="source" href="#imitation-krab">Explore the mailbox ↓</a>
-        </div>
-      </article>
     </section>
 
     <section class="works register" id="laboratory" aria-labelledby="lab-title">
@@ -561,24 +573,59 @@
       <h2 class="reveal" id="lab-title">Open-source instruments</h2>
       <article class="entry reveal" id="magic-glass-box">
         <span class="folio" aria-hidden="true">I.</span>
-        <h3>Magic Glass Box</h3>
+        <div class="entry-title">
+          <h3>Magic Glass Box</h3>
+          <span class="status">Active</span>
+        </div>
         <div>
-          <p>Magic Glass Box gives coding agents separate, temporary workspaces. Researchers can set the limits of a task and examine the record of what each agent did.</p>
-          <a class="source" href="https://github.com/psyberone/magic-glass-box">Magic Glass Box on GitHub ↗</a>
+          <p>Runs coding agents in temporary containers with networking switched off. Built to keep credentials outside the container and give each agent narrow permissions that can be revoked.</p>
+          <a class="source" href="https://github.com/The-Beamish-Society/magic-glass-box">Magic Glass Box on GitHub ↗</a>
         </div>
       </article>
       <article class="entry reveal" id="imitation-krab">
         <span class="folio" aria-hidden="true">II.</span>
-        <h3>Imitation Krab</h3>
+        <div class="entry-title">
+          <h3>Imitation Krab</h3>
+          <span class="status">Maintained: fixes only</span>
+        </div>
         <div>
-          <p>A local mailbox for cooperating agents. Each message belongs to a project and a session, so one agent can hand off a task without sharing the whole conversation.</p>
+          <p>A local mailbox for cooperating agents. It keeps verified sender details apart from what a message says, and doesn’t treat message text as permission.</p>
           <a class="source" href="https://github.com/The-Beamish-Society/imitation-krab">Imitation Krab on GitHub ↗</a>
         </div>
       </article>
     </section>
 
+    <section class="works register" id="investigations" aria-labelledby="research-title">
+      <span class="eyebrow reveal">Current investigations</span>
+      <h2 class="reveal" id="research-title">What makes cooperation trustworthy?</h2>
+      <article class="entry reveal" id="latent-a2a">
+        <span class="folio" aria-hidden="true">I.</span>
+        <div class="entry-title">
+          <h3>Latent A2A</h3>
+          <span class="status">In progress, no results yet</span>
+        </div>
+        <div>
+          <p><em>Can the same agent be launched the same way twice?</em></p>
+          <p>Before comparing how agents share work, each one has to start from the same place. The Society is working out how to launch sandboxed agents that are stable and repeatable.</p>
+          <a class="source" href="#magic-glass-box">Explore the laboratory ↑</a>
+        </div>
+      </article>
+      <article class="entry reveal" id="jabberwock">
+        <span class="folio" aria-hidden="true">II.</span>
+        <div class="entry-title">
+          <h3>Project JABBERWOCK</h3>
+          <span class="status">In design, no trial run yet</span>
+        </div>
+        <div>
+          <p><em>Can a rule survive translation?</em></p>
+          <p>“Every reviewer found an error” leaves open whether they found the same one. The Society is designing a blind trial to see how well different AI models preserve such distinctions in plain English, structured data and mathematical symbols.</p>
+          <a class="source" href="#imitation-krab">Explore the mailbox ↑</a>
+        </div>
+      </article>
+    </section>
+
     <!-- Verse -->
-    <section class="verse">
+    <section class="verse" id="verse">
       <div class="rule reveal" aria-hidden="true"><span class="fleuron">&#10087;</span></div>
       <blockquote class="reveal d1">
         'Twas brillig, and the slithy toves<br>
