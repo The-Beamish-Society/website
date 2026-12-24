@@ -160,7 +160,7 @@
     font-style: italic;
     font-weight: 300;
     font-size: clamp(1.05rem, 2.6vw, 1.35rem);
-    color: var(--parchment-200);
+    color: var(--parchment-50);
     letter-spacing: 0.02em;
     max-width: 35ch;
     text-wrap: balance;
@@ -337,7 +337,6 @@
   .hero-tagline {
     position: relative;
     isolation: isolate;
-    color: var(--parchment-50);
   }
   /* Fade the dial behind the lettering without adding a visible panel. */
   .hero-tagline::before {
@@ -380,7 +379,7 @@
   .verse { padding-block: 5rem; gap: 2rem; }
   .verse blockquote, .verse .attr { white-space: normal; }
   #society h2 { max-width: 26ch; }
-  .works .lede { max-width: 50ch; margin-bottom: 0; }
+  .works .lede { max-width: 50ch; margin-bottom: 0; text-wrap: balance; }
   .founder {
     max-width: 52ch;
     font-size: 1.1rem;
@@ -400,16 +399,16 @@
   .contact-link { overflow-wrap: anywhere; }
   @media (max-width: 1080px) {
     header { flex-direction: column; gap: .8rem; }
-  }
-  @media (max-width: 850px) {
     .header-est { display: none; }
+  }
+  @media (max-width: 900px) {
     .entry { grid-template-columns: 2rem 1fr; gap: .8rem; }
     .entry > div { grid-column: 2; }
     .principles { grid-template-columns: 1fr; }
   }
   @media (max-width: 680px) {
     header { padding: 1.4rem .5rem; }
-    nav { gap: 0 4vw; flex-wrap: wrap; max-width: 23rem; }
+    nav { gap: 0 4vw; flex-wrap: wrap; max-width: 19rem; }
     nav a { font-size: .76rem; letter-spacing: .08em; }
     .plaque-inner { padding-inline: 4vw; }
     .plaque-name { font-size: 7.7vw; }
